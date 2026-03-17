@@ -31,5 +31,5 @@ bun install
 
 ## GitHub Pages
 
-1. Repo **Settings → Pages**: Source = **GitHub Actions**.
+1. Repo **Settings → Pages**: set **Source** to **GitHub Actions** (not "Deploy from a branch"). If you leave it on branch deploy or don’t set it, the deploy job will fail with a 404.
 2. Pushes to `main` build and deploy. The site is served at `https://<user>.github.io/<repo>/` (see `NEXT_BASE_PATH` in `.github/workflows/deploy.yml`).
