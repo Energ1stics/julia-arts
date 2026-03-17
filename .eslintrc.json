@@ -1,0 +1,12 @@
+{
+  "extends": ["next/core-web-vitals"],
+  "root": true,
+  "parserOptions": {
+    "project": "./tsconfig.json"
+  },
+  "rules": {
+    "react/jsx-key": "error",
+    "@next/next/no-img-element": "off"
+  }
+}
+
