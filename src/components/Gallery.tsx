@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Artwork } from '@/data/artworks';
+import basePath from '@/lib/basePath';
 
 type GalleryProps = {
   artworks: Artwork[];
@@ -14,10 +15,9 @@ export function Gallery({ artworks }: GalleryProps) {
             href={`/art/${artwork.slug}`}
             className="block overflow-hidden rounded-md bg-zinc-900"
           >
-            {/* For now, use a simple img tag. These will point to WebP assets under public/artworks. */}
             <div className="aspect-[4/5] w-full bg-zinc-900">
               <img
-                src={artwork.imageSrc}
+                src={`${basePath}${artwork.imageSrc}`}
                 alt={artwork.title}
                 className="h-full w-full transform object-cover transition-transform duration-200 group-hover:scale-105"
               />

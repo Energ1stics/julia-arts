@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { artworks } from '@/data/artworks';
+import basePath from '@/lib/basePath';
 
 type ArtworkPageProps = {
   params: Promise<{ slug: string }>;
@@ -24,7 +25,7 @@ export default async function ArtworkPage({ params }: ArtworkPageProps) {
         <div className="flex items-start gap-6 p-4 sm:p-6">
           <div className="hidden h-full flex-1 overflow-hidden rounded-md bg-zinc-900 sm:block">
             <img
-              src={artwork.imageSrc}
+              src={`${basePath}${artwork.imageSrc}`}
               alt={artwork.title}
               className="h-full w-full object-cover"
             />
